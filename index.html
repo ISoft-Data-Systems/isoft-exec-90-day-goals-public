@@ -1,0 +1,541 @@
+<meta charset="utf-8" />
+<title>ISoft — 3Q26 Roadmap</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg-0: #10151b;
+    --bg-1: #171e26;
+    --bg-2: #1e2731;
+    --line: #2b3641;
+    --ink: #eef2f5;
+    --ink-dim: #93a3b1;
+    --ink-faint: #5c6b78;
+    --accent: #5b9bb0;
+    --accent-dim: #3a6373;
+    --ok: #5fac82;
+    --warn: #cf9a45;
+    --crit: #c5674f;
+    --neutral: #6b7684;
+  }
+  :root[data-theme="light"] {
+    --bg-0: #eef1f3;
+    --bg-1: #e3e8eb;
+    --bg-2: #d8dfe3;
+    --line: #c2ccd1;
+    --ink: #182228;
+    --ink-dim: #4c5a63;
+    --ink-faint: #8493a0;
+    --accent: #2f6d80;
+    --accent-dim: #bcd8e0;
+    --ok: #2f7a52;
+    --warn: #96661c;
+    --crit: #9c3f2c;
+    --neutral: #57626d;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg-0: #eef1f3;
+      --bg-1: #e3e8eb;
+      --bg-2: #d8dfe3;
+      --line: #c2ccd1;
+      --ink: #182228;
+      --ink-dim: #4c5a63;
+      --ink-faint: #8493a0;
+      --accent: #2f6d80;
+      --accent-dim: #bcd8e0;
+      --ok: #2f7a52;
+      --warn: #96661c;
+      --crit: #9c3f2c;
+      --neutral: #57626d;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: var(--bg-0);
+    color: var(--ink);
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    overflow: hidden;
+  }
+  body {
+    background:
+      radial-gradient(120% 140% at 85% -10%, var(--bg-2) 0%, transparent 55%),
+      var(--bg-0);
+  }
+
+  .stage {
+    position: relative;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: clamp(18px, 2.6vh, 34px) clamp(28px, 4vw, 64px) 0;
+    flex-shrink: 0;
+  }
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6em;
+  }
+  .brand .mark {
+    font-weight: 700;
+    font-size: clamp(16px, 1.6vw, 22px);
+    letter-spacing: 0.02em;
+    color: var(--ink);
+  }
+  .brand .mark span { color: var(--accent); }
+  .brand .sub {
+    font-size: clamp(12px, 1vw, 15px);
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+  }
+  .clock {
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-dim);
+    font-size: clamp(13px, 1.1vw, 17px);
+    letter-spacing: 0.02em;
+  }
+
+  main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 clamp(28px, 4vw, 64px);
+    min-height: 0;
+  }
+
+  .card {
+    width: min(1400px, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(20px, 3vh, 36px);
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  .card.in {
+    animation: rise 560ms cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .card.out {
+    animation: sink 420ms cubic-bezier(.4,0,1,1) forwards;
+  }
+  @keyframes rise {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes sink {
+    to { opacity: 0; transform: translateY(-14px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card.in, .card.out { animation: none; opacity: 1; transform: none; }
+  }
+
+  .row-top {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .stakeholder {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 22px 10px 14px;
+    border-radius: 999px;
+    background: var(--bg-1);
+    border: 1px solid var(--line);
+  }
+  .stakeholder .dot {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .stakeholder .name {
+    font-size: clamp(15px, 1.35vw, 20px);
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .status-pill {
+    padding: 9px 20px;
+    border-radius: 999px;
+    font-size: clamp(13px, 1.05vw, 16px);
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--bg-0);
+  }
+  .status-pill.ok { background: var(--ok); }
+  .status-pill.warn { background: var(--warn); }
+  .status-pill.crit { background: var(--crit); }
+  .status-pill.neutral { background: var(--neutral); color: var(--ink); }
+
+  .description {
+    font-size: clamp(30px, 4.6vw, 68px);
+    line-height: 1.14;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    text-wrap: balance;
+    max-width: 24ch;
+  }
+
+  footer {
+    flex-shrink: 0;
+    padding: 0 clamp(28px, 4vw, 64px) clamp(18px, 2.6vh, 32px);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--ink-faint);
+    font-size: clamp(12px, 0.95vw, 15px);
+    letter-spacing: 0.03em;
+  }
+  .meta-row .count { font-variant-numeric: tabular-nums; }
+  .track {
+    height: 4px;
+    width: 100%;
+    background: var(--line);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .track .fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    border-radius: 999px;
+  }
+  .track .fill.running {
+    animation: fill-up linear forwards;
+    animation-duration: var(--slide-seconds, 10s);
+  }
+  @keyframes fill-up {
+    from { width: 0%; }
+    to { width: 100%; }
+  }
+
+  .empty, .loading {
+    color: var(--ink-dim);
+    font-size: clamp(18px, 2vw, 26px);
+    text-align: center;
+  }
+
+  .live-flag {
+    position: fixed;
+    bottom: 14px;
+    right: 18px;
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+</style>
+
+<div class="stage">
+  <header>
+    <div class="brand">
+      <div class="mark">ISoft<span>·</span>3Q26</div>
+      <div class="sub">Team Goals &amp; Priorities</div>
+    </div>
+    <div class="clock" id="clock"></div>
+  </header>
+
+  <main id="main">
+    <div class="loading">Loading roadmap…</div>
+  </main>
+
+  <footer>
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <div class="meta-row">
+      <span id="stakeholder-line">&nbsp;</span>
+      <span class="count" id="count">&nbsp;</span>
+    </div>
+  </footer>
+</div>
+<div class="live-flag" id="live-flag">seed data</div>
+
+<script>
+// ---------------------------------------------------------------------
+// CONFIGURATION
+// ---------------------------------------------------------------------
+// Paste the /exec URL from the deployed Apps Script web app here once
+// it's live (see DEPLOY.md, step 1). Until then the page runs on the
+// FALLBACK_ITEMS snapshot below, pulled from the 3Q26 tab on 2026-07-14.
+const APPS_SCRIPT_URL = ""; // e.g. "https://script.google.com/macros/s/AKfycb.../exec"
+
+const SLIDE_SECONDS = 10;
+const REFRESH_MINUTES = 5; // how often to re-poll the sheet for changes
+
+// Stable per-stakeholder accent so a repeat viewer can recognize "whose
+// item is up" at a glance. Falls back to a hash-based color for anyone
+// not listed here (new hires, ad-hoc pairings) without needing an edit.
+const STAKEHOLDER_COLORS = {
+  "Emily": "#c98a9a",
+  "Tony": "#5b9bb0",
+  "Gwyn": "#9a8fc9",
+  "Brian": "#c9a25b",
+  "Lisa": "#6fae8e",
+  "Dillon": "#c97a5b",
+  "Matthew": "#7fa0c9"
+};
+function colorFor(name) {
+  if (STAKEHOLDER_COLORS[name]) return STAKEHOLDER_COLORS[name];
+  let h = 0;
+  for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
+  return `hsl(${h % 360} 42% 58%)`;
+}
+
+// Free-text status values map to a semantic bucket for the pill color.
+// Anything unrecognized (or once a real "Status" column type is defined)
+// falls through to "neutral" rather than guessing.
+function statusBucket(status) {
+  if (!status) return null;
+  const s = status.toLowerCase();
+  if (/(done|complete|shipped|live|on track)/.test(s)) return "ok";
+  if (/(at risk|watch|slip)/.test(s)) return "warn";
+  if (/(blocked|critical|off track)/.test(s)) return "crit";
+  return "neutral";
+}
+
+// ---------------------------------------------------------------------
+// FALLBACK SNAPSHOT — Stakeholder (col A) + Public Description (col C),
+// rows with "X" in col B (Private) or a blank Public Description already
+// excluded. Replace by wiring up APPS_SCRIPT_URL above; this snapshot is
+// only what's shown if that fetch hasn't succeeded yet.
+// ---------------------------------------------------------------------
+const FALLBACK_ITEMS = [
+["Emily","Implement Cakecost and rollout with Reactor Team"],
+["Emily","Local marketing plan for Reactor"],
+["Emily/Brian","Expand Reactor marketing outreach"],
+["Emily","Develop action plans from quarterly survey results"],
+["Emily","Set Format/Structure for All-Co's"],
+["Emily/Matthew","Develop more frozen storage space for Reactor/Commissary Kitchen"],
+["Emily/Matthew","ELT to evaluate AccelerateU and onboards those who are a good fit"],
+["Lisa / Tony","Implement common Claude Tools/Skills for ISoft Support."],
+["Tony","Research and currate a manufacturer and model list for the newly defined universal part type list."],
+["Tony","Upon completion of Oauth development implement an ITrack Enterprise MCP for LKQ."],
+["Tony","Gather requirements for an eCommerce Listing Tool for LKQ and begin to build it."],
+["Tony","Use data driven strategy to amplify SDR outbound effort."],
+["Tony","Complete development of phase 1 of repair order suite in Chromium and begin phase 2."],
+["Tony","Complete ITrack Enterprise implementation of Chalk's Truck Parts and bring client live."],
+["Tony","Sign a contract with and kickoff a new Enterprise client in Quarter 3."],
+["Tony","Examine support SLAs and improve process and tooling for Inbound call and follow up management."],
+["Tony","Provide and implement tools to assist in the automation of documentation creation and followup for support."],
+["Tony","Host a Webinar demostrating the ITrack Enterprise MCP and demo our Claude configuration."],
+["Tony","Create a competitor analysis hub in Google Notebook.lm as a shared resource."],
+["Gwyn","Develop additional MCP tools for Presage MCP"],
+["Gwyn","Move MCP project into Go-To-Market phase with deployment ready infrastructure and marketing/support resources"],
+["Gwyn","Develop Inventory Receiving & Reporting for Presage"],
+["Gwyn","Finish Get Presage"],
+["Gwyn","Train Presage Support on administering updates"],
+["Gwyn","Establish update order and process for existing clients"],
+["Gwyn","Build basic data entry screens for EMP Config"],
+["Gwyn/Dillon","Hold meeting to discuss feature wishlist for Dashboard"],
+["Gwyn","Implement Presage Team Building Outing"],
+["Gwyn","Build & Deploy at least one more vanilla/default Dashboard report"],
+["Gwyn","Develop more templated deployment configurations for Alerts"],
+["Gwyn","Build & Release WO template Interface"],
+["Gwyn","Implement Google Analytics tags into Presage Web App UI to gather usage data/analytics"],
+["Gwyn/Brian","Add reports stack (Crystal Reports Server, ReportQueue, etc.) to Get Presage Deployment"],
+["Brian","All Presage Customers on mail.presageanalytics.com"],
+["Brian","New VM for mail.isoftdata.com"],
+["Brian","SVN Replaced by Github"],
+["Brian","New and Improved Keyword Searches"],
+["Brian","AI Policy Development"],
+["Brian","SSL Certificate Management automation"],
+["Brian","Adopt Terraform, Describe Infrastructure in Code"],
+["Brian","All Permissions Using Roles and Groups"],
+["Brian","Berryhill Bidding Client using MySQL2"],
+["Brian","Berryhill Data in BigQuery"],
+["Brian","Google Analytics in HTP API"],
+["Brian","Berryhill Auctioneers Tested on MySQL 8.4"],
+["Brian","Image Hosting Done in CDN"],
+["Brian","Make HTP cacheable so the new Fastly CDN offloads traffic and speeds pages"],
+["Lisa / Brian","Update the image-sync software on hosted sites so images stop silently breaking"],
+["Lisa","Fix the website search-plugin defect, on every site still exposed"],
+["Lisa","Update the client sites running customized versions of the plugin"],
+["Lisa","Push plugin updates to all client sites instead of updating each by hand"],
+["Lisa","Recover lost search traffic on client sites by fixing crawlability"],
+["Lisa","Make client-site category pages rank and earn clicks"],
+["Lisa","Add rich product info to client-site search results via the shared plugin"],
+["Lisa","Standardize SEO tags across HTP"],
+["Lisa","ITrack University, both tracks delivered live Sept 30–Oct 2 with presenters, format, and hotel/reception locked, and post-event feedback captured"],
+["Lisa","Give the internal customer-intelligence tool the data access it needs"],
+["Lisa","Build the internal customer-intelligence assistant (Employee-API MCP)"],
+["Lisa","The ability to ask about customer account health in plain language"],
+["Lisa","Every production change leaves a tracked record (supports SOC 2)"],
+["Lisa","Develop OAuth MCP to connect to Discord Bot and transcribe for automation"],
+["Lisa","Scope out Case Assist Tool that uses Discord/Jira/Claude"],
+["Lisa","Everyone at ISoft is set up on Claude and trained to use it"],
+["Lisa","Half the company is actively using Cowork or Notebook"],
+["Lisa","Everyone can see company goals and progress on the TVs/portal"],
+["Lisa","AI-search/answer-engine readiness as a scope-and-pilot"],
+["Lisa","STRETCH Improve HTP.net structured data + sitemap/canonical for search and AI answers"],
+["Lisa / Matthew","Launch HTP Classifieds for customers"],
+["Lisa / Dillon","A first-pass PR-review assistant devs actually use"],
+["Lisa / Dillon","Every developer works in Claude Code with per-repo guidance"],
+["Dillon","Improve login UI for OAuth server"],
+["Dillon","Web apps start pulling report/database migrations from new system"],
+["Dillon","Desktop to pull updates from new updater"],
+["Dillon","DEX MVP rebuild go live"],
+["Dillon","Customization of report subscription via title/body templates"],
+["Dillon / Brian","Aggregator to support upload of sales history"],
+["Dillon","License checking in Chromium"],
+["Dillon","RunPayment/CardConnect in EE Desktop to replace old terminals"],
+["Dillon","Emailing of dashboard reports"],
+["Dillon","Rebuild deployment tool in employee-tools with fixes/improvements"],
+["Dillon","Develop technician work-clock in Chromium"],
+["Dillon","Card not present support in Chromium"],
+["Dillon","Finish chromium service order system"],
+["Dillon","Customer facing service portal in Chromium"],
+["Dillon","EE license list"],
+["Dillon","Replace update tool in employee tools"],
+["Dillon","Port service orders system to EE Web"],
+["Dillon","Update C++ tooling"],
+["Dillon","Get v43 live on customers and licenses transitioned"],
+["Matthew","Prepare for Potential eventual migration from QB Desktop to Xero"],
+["Matthew","Activate Carta"],
+["Matthew","Launch Phase 2 Pilot with Pepsi"],
+["Matthew","Weekly ITrack Ops touchpoints"],
+["Matthew","Complete Part Type/Man/Mod journey w/ YIP, Ag and deployment scripts"],
+["Matthew","Improve touchpoints and team interractions"],
+["Matthew","Develop Holiday/SLA availability SOP"],
+["Matthew","Fix the arcade machine"],
+["Matthew","Launch food truck Commissary Kitchen & Reimbursement"],
+["Matthew","Reactor Window replacement and Ramp"],
+["Matthew","Reactor floor reseal in entry/seating area"],
+["Matthew","Centralized AI CRON/Automation vs. individual CoWorking tasks on employee computers exploration"],
+["Matthew","Incorporate HTP/BigQuery data into ITrack"],
+["Matthew","Access HTP or other data sources in the MCPs? Deployment Infrastructure"],
+["Emily","Annual HR 1:1 touchpoints with team"]
+].map(([stakeholder, description]) => ({ stakeholder, description, status: null }));
+
+// ---------------------------------------------------------------------
+// STATE + RENDER
+// ---------------------------------------------------------------------
+let items = FALLBACK_ITEMS;
+let idx = 0;
+let rotateTimer = null;
+
+const mainEl = document.getElementById("main");
+const fillEl = document.getElementById("fill");
+const countEl = document.getElementById("count");
+const stakeholderLineEl = document.getElementById("stakeholder-line");
+const liveFlagEl = document.getElementById("live-flag");
+
+function render() {
+  const placeholder = mainEl.querySelector(".loading, .empty");
+  if (placeholder) placeholder.remove();
+
+  if (!items.length) {
+    mainEl.innerHTML = '<div class="empty">No public items right now.</div>';
+    countEl.textContent = "";
+    stakeholderLineEl.innerHTML = "&nbsp;";
+    return;
+  }
+  const item = items[idx % items.length];
+  const bucket = statusBucket(item.status);
+  const dotColor = colorFor(item.stakeholder);
+
+  const outgoing = mainEl.querySelector(".card");
+  if (outgoing) outgoing.className = "card out";
+
+  const card = document.createElement("div");
+  card.className = "card in";
+  card.innerHTML = `
+    <div class="row-top">
+      <div class="stakeholder">
+        <span class="dot" style="background:${dotColor}"></span>
+        <span class="name">${escapeHtml(item.stakeholder)}</span>
+      </div>
+      ${bucket ? `<span class="status-pill ${bucket}">${escapeHtml(item.status)}</span>` : ""}
+    </div>
+    <div class="description">${escapeHtml(item.description)}</div>
+  `;
+
+  if (outgoing) {
+    setTimeout(() => {
+      outgoing.remove();
+      mainEl.appendChild(card);
+    }, 380);
+  } else {
+    mainEl.appendChild(card);
+  }
+
+  countEl.textContent = `${idx % items.length + 1} / ${items.length}`;
+  stakeholderLineEl.textContent = "3Q26 Roadmap — rotating every " + SLIDE_SECONDS + "s";
+
+  fillEl.classList.remove("running");
+  void fillEl.offsetWidth;
+  fillEl.style.setProperty("--slide-seconds", SLIDE_SECONDS + "s");
+  fillEl.classList.add("running");
+}
+
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function advance() {
+  idx = (idx + 1) % Math.max(items.length, 1);
+  render();
+}
+
+function startRotation() {
+  if (rotateTimer) clearInterval(rotateTimer);
+  render();
+  rotateTimer = setInterval(advance, SLIDE_SECONDS * 1000);
+}
+
+// ---------------------------------------------------------------------
+// LIVE DATA
+// ---------------------------------------------------------------------
+async function refreshFromSheet() {
+  if (!APPS_SCRIPT_URL) return;
+  try {
+    const res = await fetch(APPS_SCRIPT_URL, { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    if (!Array.isArray(data) || !data.length) throw new Error("empty payload");
+    const normalized = data.map(d => ({
+      stakeholder: d.stakeholder || "",
+      description: d.description || "",
+      status: d.status || null
+    })).filter(d => d.stakeholder && d.description);
+    if (normalized.length) {
+      items = normalized;
+      idx = 0;
+      liveFlagEl.textContent = "live · updated " + new Date().toLocaleTimeString();
+      startRotation();
+    }
+  } catch (err) {
+    liveFlagEl.textContent = "seed data (fetch failed)";
+    console.warn("Sheet refresh failed, keeping current data:", err);
+  }
+}
+
+function tickClock() {
+  document.getElementById("clock").textContent =
+    new Date().toLocaleString([], { weekday: "short", hour: "2-digit", minute: "2-digit" });
+}
+
+tickClock();
+setInterval(tickClock, 15000);
+startRotation();
+refreshFromSheet();
+setInterval(refreshFromSheet, REFRESH_MINUTES * 60 * 1000);
+</script>
