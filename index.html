@@ -274,7 +274,7 @@
 // FALLBACK_ITEMS snapshot below, pulled from the 3Q26 tab on 2026-07-14.
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwxkPSkS7gB1YhPgyuidtBR__D5OcWKwtD0rWLAVK6V6GVDmcar3VHTNoNDI_wvh9u2/exec";
 
-const SLIDE_SECONDS = 10;
+const SLIDE_SECONDS = 5;
 const REFRESH_MINUTES = 5; // how often to re-poll the sheet for changes
 
 // Stable per-stakeholder accent so a repeat viewer can recognize "whose
@@ -427,6 +427,7 @@ const FALLBACK_ITEMS = [
 let items = FALLBACK_ITEMS;
 let idx = 0;
 let rotateTimer = null;
+let swapTimer = null;
 
 const mainEl = document.getElementById("main");
 const fillEl = document.getElementById("fill");
@@ -448,7 +449,14 @@ function render() {
   const bucket = statusBucket(item.status);
   const dotColor = colorFor(item.stakeholder);
 
-  const outgoing = mainEl.querySelector(".card");
+  // Cancel any swap already in flight and force-clear every stale card
+  // (beyond the one we're about to animate out). Without this, a render()
+  // triggered by the live-data refresh landing mid-rotation can overlap
+  // with an in-progress swap and leave orphaned cards on screen forever.
+  if (swapTimer) { clearTimeout(swapTimer); swapTimer = null; }
+  const staleCards = Array.from(mainEl.querySelectorAll(".card"));
+  const outgoing = staleCards.pop() || null;
+  staleCards.forEach(el => el.remove());
   if (outgoing) outgoing.className = "card out";
 
   const card = document.createElement("div");
@@ -465,9 +473,10 @@ function render() {
   `;
 
   if (outgoing) {
-    setTimeout(() => {
+    swapTimer = setTimeout(() => {
       outgoing.remove();
       mainEl.appendChild(card);
+      swapTimer = null;
     }, 380);
   } else {
     mainEl.appendChild(card);
